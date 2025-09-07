@@ -6,12 +6,12 @@ const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
 const multer = require('multer');
-const { v2 as cloudinary } = require('cloudinary');
+const cloudinary = require('cloudinary').v2;
 const streamifier = require('streamifier');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const JWT_SECRET = process.env.JWT_SECRET || '138d68d7426c07566e7a1b7b486eb3c1e7cc2c443be3733d7231b9eefe1dbf33';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 // Middleware
 app.use(cors());
@@ -19,13 +19,13 @@ app.use(express.json());
 
 // Cloudinary Configuration
 cloudinary.config({ 
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME || 'dzqoam7da',
-  api_key: process.env.CLOUDINARY_API_KEY || '112875959146997',
-  api_secret: process.env.CLOUDINARY_API_SECRET || 'm4LkjaQ1-FMcdelkB5uVOCiQd_c'
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
 // MongoDB Connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/herbchain', {
+mongoose.connect(process.env.MONGODB_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 });
